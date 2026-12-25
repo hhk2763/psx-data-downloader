@@ -348,23 +348,6 @@ def render_coverage(settings, registry) -> None:
     st.dataframe(display.style.map(colour), use_container_width=True)
 
 
-# --- Other Downloads --------------------------------------------------------
-
-
-def render_other(settings) -> None:
-    st.subheader("Other Downloads")
-    st.info(
-        "Arrives in Phase 2.\n\n"
-        "These files (`dailystockmkt.pdf`, `kse_index.lis.Z`, `Symbol_LotSize.zip` and the rest) "
-        "have fixed names with no date in the URL, so they are latest-only and cannot be "
-        "backfilled. The plan is a daily snapshot from now on, de-duplicated by SHA-256."
-    )
-    snapshots = Store(settings.data_dir).other_dir
-    if snapshots.exists():
-        found = sorted(p.name for p in snapshots.iterdir())
-        st.write(f"{len(found)} snapshot folder(s) on disk.")
-
-
 # --- Settings ---------------------------------------------------------------
 
 
@@ -404,7 +387,7 @@ def render_settings(settings, registry) -> None:
 
     st.caption(
         "Personal, non-commercial research use only. Do not redistribute PSX data or host this "
-        "archive publicly (see CLAUDE.md, 'Legal & politeness')."
+        "archive publicly (see the README, 'Legal and fair use')."
     )
 
 
@@ -423,13 +406,11 @@ def main() -> None:
 
     configure_logging(Store(settings.data_dir).logs_dir)
 
-    download, coverage, other, config_tab = st.tabs(["Download", "Coverage", "Other Downloads", "Settings"])
+    download, coverage, config_tab = st.tabs(["Download", "Coverage", "Settings"])
     with download:
         render_download(settings, registry)
     with coverage:
         render_coverage(settings, registry)
-    with other:
-        render_other(settings)
     with config_tab:
         render_settings(settings, registry)
 

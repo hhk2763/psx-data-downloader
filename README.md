@@ -147,7 +147,7 @@ accounts, keys, or sign-ups.
 
 ## Using the app
 
-The app has four tabs.
+The app has three tabs.
 
 ### 1. Download
 
@@ -186,16 +186,7 @@ A colour-coded grid of dataset × month, so you can see your archive at a glance
 - 🟥 **red** — something went wrong. Just re-run the same download; errors are retried
   automatically.
 
-### 3. Other Downloads
-
-PSX also publishes a handful of "latest only" files with no date in their filename —
-the daily stock market report, index constituent lists, top gainers/losers, and so on.
-Because there's no date in the URL, **these cannot be backfilled**: yesterday's version
-is gone forever once replaced. The only way to build up a history is to take a snapshot
-each day from now on. (This tab is where that will live; it's the next thing being
-built.)
-
-### 4. Settings
+### 3. Settings
 
 A read-only view of where your data is stored, how fast the tool is allowed to request
 files, and the full dataset registry. To change anything, edit `config/settings.yaml`
